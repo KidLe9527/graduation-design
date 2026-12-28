@@ -1,0 +1,19 @@
+# Build and runtime output
+**/target/
+**/.local/
+**/results/
+**/runs/
+
+# IDE and editor files
+.idea/
+.vscode/
+*.iml
+*.class
+
+# Logs and local state
+*.log
+*.pid
+
+# OS metadata
+.DS_Store
+Thumbs.db
