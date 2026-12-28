@@ -4,7 +4,16 @@
 
 ## 运行项目（Windows PowerShell）
 
-在 `task-manager` 目录打开 PowerShell。开发环境使用 JDK 17、Maven 3.9、MySQL 8.4 LTS。启动脚本会使用 `JAVA_HOME` 和 `%LOCALAPPDATA%\Programs\graduation-design-tools` 下已安装的工具。
+在 `task-manager` 目录打开 PowerShell。开发环境使用 JDK 17、Maven 3.9、MySQL 8.4 LTS。启动脚本会优先使用用户级 `MAVEN_HOME`，未配置时再从 `%LOCALAPPDATA%\Programs\graduation-design-tools` 自动选择 Maven 目录。`JAVA_HOME` 也需要配置为 JDK 17。
+
+可以先确认工具链配置。
+
+```powershell
+java -version
+mvn -version
+```
+
+如果当前终端没有继承新配置，打开一个新的 PowerShell 窗口后再执行启动命令。
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\start.ps1 -SkipBuild -Background

@@ -14,8 +14,11 @@ $env:JAVA_HOME = [Environment]::GetEnvironmentVariable('JAVA_HOME', 'User')
 if (-not $env:JAVA_HOME) { throw 'JAVA_HOME is not configured.' }
 $Java = Join-Path $env:JAVA_HOME 'bin\java.exe'
 $ToolRoot = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'Programs\graduation-design-tools'
-$Maven = Get-ChildItem -LiteralPath $ToolRoot -Directory -Filter 'apache-maven-*' |
-    Sort-Object Name -Descending | Select-Object -First 1 -ExpandProperty FullName
+$Maven = [Environment]::GetEnvironmentVariable('MAVEN_HOME', 'User')
+if (-not $Maven -or -not (Test-Path -LiteralPath (Join-Path $Maven 'bin\mvn.cmd'))) {
+    $Maven = Get-ChildItem -LiteralPath $ToolRoot -Directory -Filter 'apache-maven-*' |
+        Sort-Object Name -Descending | Select-Object -First 1 -ExpandProperty FullName
+}
 if (-not $SkipBuild) {
     if (-not $Maven) { throw 'Maven installation was not found.' }
     & (Join-Path $Maven 'bin\mvn.cmd') -B -ntp package
